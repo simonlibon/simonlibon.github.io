@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           : > "$RUNNER_TEMP/approved-slugs.txt"
-          for slug in $(cat "$RUNNER_TEMP/gumroad-pages/product-slugs.txt") music concerts tabs merch press privacy; do
+          for slug in $(cat "$RUNNER_TEMP/gumroad-pages/product-slugs.txt") music concerts tabs press privacy; do
             desired="$RUNNER_TEMP/gumroad-pages/$slug.html"
             current="$RUNNER_TEMP/current-$slug.html"
             # Skip only when the actual Gumroad page is identical to the
@@ -177,7 +177,6 @@ jobs:
                 music) title="Music";;
                 concerts) title="Concerts";;
                 tabs) title="Tabs & Backing Tracks";;
-                merch) title="Merch";;
                 press) title="Press / EPK";;
                 privacy) title="Privacy Policy";;
                 product-*) title="Product — ${slug#product-}";;
@@ -192,6 +191,24 @@ jobs:
               raise SystemExit("Gumroad did not confirm page "+sys.argv[1])
           PY
           done
+      - name: Retire obsolete storefront page if it exists
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if jq -e '.pages[] | select(.slug == "merch")' "$RUNNER_TEMP/existing.json" >/dev/null; then
+            old="$RUNNER_TEMP/retired-old.html"
+            gumroad pages pull merch -o "$old" --json --no-input > "$RUNNER_TEMP/retired-old.json"
+            if grep -Fq 'data-sl-retired="1"' "$old"; then
+              echo "Legacy route already retired"
+            elif grep -Fq 'data-sl-mirror="official-page-merch"' "$old" || grep -Fq 'data-sl-mirror-css="style.css"' "$old"; then
+              printf '%s\n' '<main data-sl-retired="1"><h1>SIMON LIBON</h1><p><a href="https://simonlibon.github.io/">Visit the official website</a></p></main>' > "$RUNNER_TEMP/retired.html"
+              gumroad pages push merch "$RUNNER_TEMP/retired.html" --json --no-input > "$RUNNER_TEMP/retired-result.json"
+              jq -e '.success != false' "$RUNNER_TEMP/retired-result.json" > /dev/null
+            else
+              echo "::warning::Legacy route is not a verified mirror; leaving it untouched"
+            fi
+          fi
       - name: Verify updated Gumroad shop contains every official product
         env:
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
@@ -262,7 +279,7 @@ jobs:
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
-          for slug in $(cat "$RUNNER_TEMP/gumroad-pages/product-slugs.txt") music concerts tabs merch press privacy; do
+          for slug in $(cat "$RUNNER_TEMP/gumroad-pages/product-slugs.txt") music concerts tabs press privacy; do
             gumroad pages pull "$slug" -o "$RUNNER_TEMP/verified-all-$slug.html" --json --no-input > "$RUNNER_TEMP/verified-all-$slug.json"
             python3 scripts/verify_gumroad_route.py --slug "$slug" --generated "$RUNNER_TEMP/gumroad-pages/$slug.html" --published "$RUNNER_TEMP/verified-all-$slug.html"
           done
@@ -279,4 +296,4 @@ jobs:
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: |
           gumroad pages list --json --no-input > "$RUNNER_TEMP/after.json"
-          jq -r '.pages[] | select(.slug == "music" or .slug == "concerts" or .slug == "tabs" or .slug == "merch" or .slug == "press" or .slug == "privacy") | .slug' "$RUNNER_TEMP/after.json"
+          jq -r '.pages[] | select(.slug == "music" or .slug == "concerts" or .slug == "tabs" or .slug == "press" or .slug == "privacy") | .slug' "$RUNNER_TEMP/after.json"

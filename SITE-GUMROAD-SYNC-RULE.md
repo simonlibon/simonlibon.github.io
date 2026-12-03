@@ -7,7 +7,7 @@ The public visual design stays frozen; these rules change only the publication s
 Canonical site HTML/CSS lives on GitHub Pages. Gumroad owns its live published
 product catalogue, prices, checkout, receipts and downloads.
 
-Required mirrored paths: profile/home, music, concerts, tabs, merch, press,
+Required mirrored paths: profile/home, music, concerts, tabs, press,
 privacy, custom product-permalink pages and native /l/permalink product pages.
 Pages without a Gumroad mirror, such as the official Listen and My Library,
 must remain accessible from Gumroad through live links to the canonical host.

@@ -19,7 +19,6 @@ on:
       - 'tests/test_newsletter_integrity.py'
       - 'music.html'
       - 'concerts.html'
-      - 'merch.html'
       - 'press.html'
       - 'privacy.html'
       - 'scripts/render_gumroad_products.py'

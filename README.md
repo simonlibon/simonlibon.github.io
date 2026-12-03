@@ -28,6 +28,6 @@ Custom Gumroad promotional pages may be rejected while the seller has no publish
 
 ## Public pages
 
-Home, Music, Concerts, Tabs & Backing Tracks, Merch, Press / EPK and Privacy Policy.
+Home, Music, Concerts, Tabs & Backing Tracks, Press / EPK and Privacy Policy.
 
-The Press / EPK page is accessible from the shared footer; the top navigation remains limited to Music, Concerts, Tabs & Backing Tracks and Merch.
+The Press / EPK page is accessible from the shared footer; the top navigation remains limited to Music, Concerts, Tabs & Backing Tracks.

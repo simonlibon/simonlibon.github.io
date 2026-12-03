@@ -68,7 +68,6 @@ def _store_navigation(document):
         "music.html": "music",
         "concerts.html": "concerts",
         "tabs.html": "tabs",
-        "merch.html": "merch",
         "press.html": "press",
         "privacy.html": "privacy",
     }
@@ -298,7 +297,6 @@ PAGE_SOURCES = {
     "music": "music.html",
     "concerts": "concerts.html",
     "tabs": "tabs.html",
-    "merch": "merch.html",
     "press": "press.html",
     "privacy": "privacy.html",
 }

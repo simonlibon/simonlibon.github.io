@@ -9,7 +9,7 @@ except ImportError:
     from render_gumroad_catalog import detail_url, group_products, load_catalog
 
 STAMP = re.compile(r'<main\b[^>]*\bdata-sl-mirror-sha="([0-9a-f]{20})"', re.I)
-SECTIONS = {"music", "concerts", "tabs", "merch", "press", "privacy"}
+SECTIONS = {"music", "concerts", "tabs", "press", "privacy"}
 
 def revision(document):
     found = STAMP.findall(document)

@@ -6,7 +6,7 @@ from scripts.verify_gumroad_route import check, revision
 
 class MirrorRevisionTest(unittest.TestCase):
     def test_static_routes(self):
-        for slug in ("music","concerts","tabs","merch","press","privacy"):
+        for slug in ("music","concerts","tabs","press","privacy"):
             with self.subTest(slug=slug):
                 check(slug,mirror_standalone(slug))
     def test_product_routes(self):
