@@ -5,7 +5,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FORM = "https://eocampaign1.com/form/e481fb88-e48d-11f1-b718-bf82b7962b6e.js"
 PAGES = ("index.html", "music.html", "concerts.html", "tabs.html",
-         "merch.html", "press.html", "privacy.html")
+         "press.html", "privacy.html")
 
 
 class NewsletterIntegrityTests(unittest.TestCase):
@@ -22,6 +22,14 @@ class NewsletterIntegrityTests(unittest.TestCase):
                 self.assertEqual(content.count('src="site.js?v='), 1)
                 self.assertNotIn("Newsletter works independently of cached shared scripts.", content)
                 self.assertNotIn("const newsletterDialog=document.getElementById('newsletter-dialog');", content)
+
+    def test_removed_store_section_does_not_return(self):
+        for page in ROOT.rglob("*.html"):
+            if ".git" in page.parts:
+                continue
+            with self.subTest(page=str(page.relative_to(ROOT))):
+                self.assertNotRegex(page.read_text(encoding="utf-8"), r'(?i)\bmerch(?:andise)?\b')
+        self.assertFalse((ROOT / "merch.html").exists())
 
     def test_shared_handler_opens_once_and_supports_gumroad_link(self):
         script = (ROOT / "site.js").read_text(encoding="utf-8")
