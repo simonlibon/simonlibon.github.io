@@ -6,21 +6,21 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#faf9f7">
-<title>False Eden — Simon Libon</title>
+<title>Angels Don't Cry — Simon Libon</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#faf9f7;color:#18181a;font-family:Arial,Helvetica,sans-serif;padding:32px 22px}main{width:min(100%,390px);text-align:center} .eyebrow{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#68666b;margin:0 0 24px}.art{aspect-ratio:1;display:grid;place-content:center;background:#151519;color:#f5f4f2;margin:0 auto 30px;border:1px solid #25252a;overflow:hidden;position:relative}.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(124deg,transparent 0 32px,#ffffff0c 33px 34px,transparent 35px 52px);pointer-events:none}.art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.art span{font-size:clamp(34px,9vw,54px);line-height:.87;letter-spacing:-.08em;font-weight:800;z-index:0}.art small{font-size:9px;letter-spacing:.23em;margin-top:18px}h1{font-size:32px;letter-spacing:-.055em;margin:0 0 6px} .artist{font-size:14px;margin:0 0 26px;color:#68666b}audio{width:100%;display:block} .status{font-size:13px;color:#68666b;line-height:1.6;border:1px solid #dcd9d6;padding:17px;margin:0}.note{font-size:12px;line-height:1.65;color:#68666b;margin:24px 0 0}footer{margin-top:32px;font-size:10px;letter-spacing:.12em;color:#68666b}a{color:inherit;text-underline-offset:3px}[hidden]{display:none!important}
 </style>
 </head>
 <body><main>
 <p class="eyebrow">Unreleased track · Listening preview</p>
-<div class="art"><span>FALSE<br>EDEN</span><small>SIMON LIBON</small><img src="cover.jpg" alt="False Eden cover artwork" onerror="this.remove()"></div>
-<h1>False Eden</h1><p class="artist">Simon Libon</p>
+<div class="art"><span>ANGELS<br>DON’T<br>CRY</span><small>SIMON LIBON</small><img src="cover.jpg" alt="Angels Don't Cry cover artwork" onerror="this.remove()"></div>
+<h1>Angels Don't Cry</h1><p class="artist">Simon Libon</p>
 <audio id="player" controls preload="none" hidden></audio>
 <p id="status" class="status" role="status">Audio not yet available.</p>
 <p class="note">Thanks for listening.</p>
 <footer><a href="https://simonlibon.github.io/">SIMON LIBON</a></footer>
 </main><script>
 const audio=document.getElementById('player'), status=document.getElementById('status');
-(async()=>{for(const path of ['false-eden.mp3','false-eden.wav']){try{const res=await fetch(path,{method:'HEAD',cache:'no-store'});if(!res.ok||!(res.headers.get('content-type')||'').match(/audio|octet-stream/i))continue;audio.src=path;audio.hidden=false;status.hidden=true;return;}catch(e){}}})();
+(async()=>{for(const path of ['angels-dont-cry.mp3','angels-dont-cry.wav']){try{const res=await fetch(path,{method:'HEAD',cache:'no-store'});if(!res.ok||!(res.headers.get('content-type')||'').match(/audio|octet-stream/i))continue;audio.src=path;audio.hidden=false;status.hidden=true;return;}catch(e){}}})();
 audio.addEventListener('error',()=>{audio.hidden=true;status.textContent='Audio could not be loaded.';status.hidden=false;});
 </script></body></html>
